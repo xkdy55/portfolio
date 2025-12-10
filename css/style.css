@@ -1,0 +1,1424 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+
+
+/* 헤더  -----------------------------------------------------------*/
+header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 80px;
+    position: fixed;
+    z-index: 999;
+    align-items: center;
+    padding: 0 80px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid #333333;
+
+    & h1 {
+        position: relative;
+
+        & a {
+            font-size: 25px;
+            color: #fff;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+            letter-spacing: 3px;
+        }
+
+        & a:hover {
+            opacity: 50%;
+        }
+    }
+
+    & .nav {
+        & .nav_gnb {
+            display: flex;
+            gap: 35px;
+
+            & li {
+                & a {
+                    color: #fff;
+                    font-weight: 500;
+                    transition: opacity 0.3s ease;
+                }
+
+                & a:hover {
+                    opacity: 50%;
+                }
+            }
+        }
+    }
+}
+
+
+/* 화면아래 고정 ----------------------------------------------------------- */
+& .f_sec {
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+    bottom: 0;
+
+    & .f_art {
+        & .f_contain {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+            font-size: 16px;
+        }
+    }
+}
+
+
+
+
+/* 섹션1 intro  -----------------------------------------------------------*/
+#intro {
+    width: 100%;
+    height: 150vh;
+    background-color: #000;
+
+
+    & .intro_contain {
+        position: relative;
+        width: 100%;
+        height: 70%;
+
+        & .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0.1) 0%,
+                    rgba(0, 0, 0, 0.5) 100%);
+        }
+
+        & .intro_img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        & .intro_text {
+            position: absolute;
+            top: 380px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 80px;
+            color: #fff;
+            font-weight: 900;
+            font-style: italic;
+            line-height: 130px;
+            letter-spacing: 10px;
+            /* 텍스트 길이만큼만 width 잡기 */
+            width: auto;
+            /* 줄바꿈 방지 */
+            white-space: nowrap;
+
+        }
+
+        & .intro_text_last {
+            font-size: 120px;
+            font-weight: 900;
+        }
+    }
+
+    & .intro_bottom_box {
+        width: 100%;
+        height: 40%;
+    }
+}
+
+
+/* 자간 & 흐려짐 애니메이션 클래스*/
+.intro_text_animation {
+    animation: expandLetterAndFade 1s ease forwards;
+}
+
+/* 자간 & 흐려짐 애니메이션 */
+@keyframes expandLetterAndFade {
+    0% {
+        letter-spacing: 10px;
+        opacity: 1;
+        filter: blur(0px);
+    }
+
+    100% {
+        letter-spacing: 80px;
+        opacity: 0;
+        filter: blur(4px);
+    }
+}
+
+/* 자간 & 흐려짐 애니메이션 클래스*/
+.intro_text_animation_mobile {
+    animation: expandLetterAndFade_mobile 1s ease forwards;
+}
+
+/* 자간 & 흐려짐 애니메이션 - 모바일 */
+@keyframes expandLetterAndFade_mobile {
+    0% {
+        letter-spacing: 10px;
+        opacity: 1;
+        filter: blur(0px);
+    }
+
+    100% {
+        letter-spacing: 50px;
+        opacity: 0;
+        filter: blur(4px);
+    }
+}
+
+
+
+
+/* 섹션2 about ----------------------------------------------------------- */
+#about {
+    width: 100%;
+    height: 150vh;
+    background-color: #000;
+
+    & .about_contain {
+        height: 70%;
+        display: flex;
+
+        /* 왼쪽 박스 */
+        & .about_left {
+            position: relative;
+            width: 60%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+
+            & h2 {
+                position: relative;
+                z-index: 2;
+                font-size: clamp(24px, 5vw, 90px);
+                color: #fff;
+                font-weight: 900;
+                font-style: italic;
+            }
+
+            & .about_left_img {
+                position: absolute;
+                width: 40%;
+                left: 50%;
+                z-index: 1;
+                opacity: 0.8;
+            }
+        }
+
+        /* 오른쪽 박스 */
+        & .about_right {
+            width: 40%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+
+            & .about_right_contain {
+
+
+                & .about_right_box {
+                    margin-top: 30px;
+
+                    & .about_right_title {
+                        color: #fff;
+                        font-size: clamp(18px, 2vw, 26px);
+                        font-style: italic;
+                        font-weight: 800;
+                    }
+
+                    & .about_right_Details {
+                        display: flex;
+                        gap: 25px;
+                        font-size: clamp(13px, 1vw, 15px);
+                        margin-top: 15px;
+
+                        & h4 {
+                            color: #cacaca;
+                            font-weight: 100;
+
+                        }
+
+                        & p {
+                            color: #fff;
+                            font-weight: 300;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    & .about_bottom_box {
+        width: 100%;
+        height: 30%;
+    }
+}
+
+
+
+
+/* 섹션3 skill  ----------------------------------------------------------- */
+#skill {
+    width: 100%;
+    height: 150vh;
+    background-color: #000;
+    position: relative;
+    padding: 50px 50px 0;
+
+    & .skill_title {
+        position: relative;
+        z-index: 2;
+        font-size: clamp(36px, 8vw, 90px);
+        color: #fff;
+        font-weight: 900;
+        font-style: italic;
+        text-align: center;
+    }
+
+    & .skill_img_1 {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        filter: blur(5px);
+        /* 위아래 움직이는 애니메이션 */
+        animation: floatUpDown_project 6s ease-in-out infinite;
+    }
+
+    & .skill_img_2 {
+        z-index: 1;
+        position: absolute;
+        top: 40%;
+        right: 33%;
+        opacity: 0.8;
+        /* 위아래 움직이는 애니메이션 */
+        animation: floatUpDown_skill 4s ease-in-out infinite;
+    }
+
+    & .skill_art {
+        display: flex;
+        gap: 20vw;
+        margin: 100px auto;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+
+        & .skill_contain {
+            width: 500px;
+            height: 700px;
+
+            & .skill_group {
+                width: 100%;
+                height: 20%;
+
+                & h2 {
+                    color: #fff;
+                    font-weight: 600;
+                    font-style: italic;
+                    font-size: clamp(20px, 2.5vw, 30px);
+                }
+
+                & .skill_box {
+                    width: 100%;
+                    height: 55px;
+                    background-color: rgba(128, 128, 128, 0.3);
+                    margin-top: 13px;
+
+                    & .skill_box_bar {
+                        width: 0;
+                        height: 100%;
+                        color: #fff;
+                        text-align: center;
+                        padding: 15px 0;
+                        background: linear-gradient(90deg, #c4c4c4, #434343);
+                        transition: width 1s ease;
+                        opacity: 0.8;
+                    }
+                }
+
+
+            }
+        }
+    }
+}
+
+
+/* 위아래 움직이는 애니메이션 */
+@keyframes floatUpDown_skill {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+/* 섹션4 work  ----------------------------------------------------------- */
+#work {
+    width: 100%;
+    height: 150vh;
+    background-color: #000;
+    position: relative;
+    padding-top: 50px;
+
+    & .work_art {
+
+        & .work_title {
+            font-size: clamp(36px, 8vw, 90px);
+            color: #fff;
+            font-weight: 900;
+            font-style: italic;
+            text-align: center;
+        }
+
+        & .skill_img_1 {
+            position: absolute;
+            top: 17%;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(2px);
+            /* 위아래 움직이는 애니메이션 */
+            animation: floatUpDown_work 6s ease-in-out infinite;
+        }
+
+        & .work_contain {
+            width: 90%;
+            display: flex;
+            margin: 50px auto;
+            position: relative;
+
+            & .work_left,
+            .work_right {
+                width: 40%;
+                height: 100%;
+
+                & .work_box_basic {
+                    border-top: 1px solid #fff;
+                    border-bottom: 1px solid #fff;
+                    text-align: center;
+                    height: 230px;
+                    padding: 35px;
+                    cursor: pointer;
+
+                    & h2 {
+                        font-size: clamp(40px, 4vw, 60px);
+                        color: #fff;
+                        font-weight: 700;
+                        font-style: italic;
+                        margin-bottom: 20px;
+                        letter-spacing: 10px;
+                        position: relative;
+                        z-index: 2;
+                        white-space: nowrap;
+                    }
+
+                    & p {
+                        color: #fff;
+
+                    }
+
+                    & .skill_img_2_left {
+                        position: absolute;
+                        top: 16%;
+                        left: 34%;
+                        z-index: 1;
+                    }
+
+                    & .skill_img_2_right {
+                        position: absolute;
+                        top: 45%;
+                        right: 31%;
+                    }
+                }
+
+                /* 클릭 박스 */
+                & .work_box_click {
+                    height: 230px;
+                    border-top: 1px solid #fff;
+                    border-bottom: 1px solid #fff;
+                    text-align: center;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 50px;
+                    display: none;
+
+
+                    & .oozyCoffee_logo {
+                        width: 100px;
+                    }
+
+                    & .visitJeju_logo {
+                        width: 150px;
+                    }
+
+                    & .work_box_click_textBox {
+                        color: #fff;
+                        text-align: left;
+
+                        & h3 {
+                            font-size: clamp(20px, 3vw, 32px);
+                            font-weight: 600;
+                        }
+
+                        & p {
+                            font-size: clamp(14px, 1vw, 16px);
+                            margin-top: 10px;
+                        }
+                    }
+
+                    & .work_box_click_textBox_right {
+                        text-align: right;
+                    }
+
+                }
+
+                & .work_box_basic_left:hover {
+                    background: linear-gradient(to left,
+                            transparent 0%,
+                            transparent 10%,
+                            rgba(121, 121, 121, 0.5) 100%);
+                }
+
+                & .work_box_basic_right:hover {
+                    background: linear-gradient(to right,
+                            transparent 0%,
+                            transparent 10%,
+                            rgba(121, 121, 121, 0.5) 100%);
+                }
+
+                & .work_box_click_left:hover {
+                    background: linear-gradient(to left,
+                            transparent 0%,
+                            transparent 10%,
+                            rgba(121, 121, 121, 0.5) 100%);
+                }
+
+                & .work_box_click_right:hover {
+                    background: linear-gradient(to right,
+                            transparent 0%,
+                            transparent 10%,
+                            rgba(121, 121, 121, 0.5) 100%);
+                }
+
+            }
+
+            /* 오른쪽 박스 */
+            & .work_right {
+                margin-top: 400px;
+            }
+
+            /* 가운데 박스 */
+            & .work_center {
+                width: 20%;
+            }
+
+            /* 팝업 */
+            & .work_popup {
+                position: absolute;
+                top: -30%;
+                left: 0;
+                z-index: 888;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(0, 0, 0, 0.8);
+                display: none;
+                justify-content: center;
+                align-items: center;
+
+                & img {
+                    max-width: 100%;
+                    object-fit: contain;
+                }
+
+            }
+        }
+    }
+}
+
+
+
+
+
+/* 위아래 움직이는 애니메이션 */
+@keyframes floatUpDown_work {
+    0% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(60px);
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+
+
+
+/* 섹션5 project ----------------------------------------------------------- */
+#project {
+    width: 100%;
+    background-color: #000;
+    position: relative;
+    padding: 50px 0 50vh;
+
+    & .project_art {
+        & .project_title {
+            font-size: clamp(36px, 8vw, 90px);
+            font-weight: 900;
+            font-style: italic;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+    }
+
+
+    & .project_contain_parent {
+        width: 100%;
+        height: 150vh;
+        padding: 30px 100px;
+
+        & .project_img1 {
+            position: absolute;
+            top: 0;
+            right: 0%;
+            z-index: 1;
+            filter: blur(7px);
+            animation: floatUpDown_project 6s ease-in-out infinite;
+        }
+
+        & .project_img2 {
+            position: absolute;
+            bottom: 16%;
+            left: 2%;
+            z-index: 1;
+            animation: floatUpDown_skill 3s ease-in-out infinite;
+        }
+
+        & .project_contain {
+            width: 100%;
+            height: 100%;
+
+            & .project_box {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                height: 25%;
+                border-bottom: 1px solid #fff;
+                padding: 0 80px;
+                display: flex;
+                align-items: center;
+
+                & .project_box_left {
+                    width: 85%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+
+
+                    & .project_num {
+                        width: 10%;
+                        color: #fff;
+                        font-size: clamp(32px, 3.5vw, 50px);
+                    }
+
+                    & .project_text {
+                        color: #fff;
+                    }
+
+                    & h2 {
+                        font-size: clamp(40px, 5vw, 70px);
+                        font-weight: 800;
+                        font-style: italic;
+                        margin-bottom: 20px;
+                    }
+
+                    & h3 {
+                        font-size: clamp(14px, 1.3vw, 18px);
+                        font-weight: 300;
+                        margin-bottom: 10px;
+                    }
+
+                    & p {
+                        font-size: clamp(12px, 1vw, 14px);
+                        font-weight: 100;
+                        color: #c6c6c6;
+
+                    }
+                }
+
+
+                & .project_github {
+                    width: 15%;
+                    height: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    & .project_github_icon {
+                        width: 90px;
+                        height: 90px;
+                        opacity: 0.5;
+                    }
+                }
+
+                & .project_github:hover .project_github_icon {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}
+
+& .project_box_first {
+    border-top: 1px solid #fff;
+}
+
+
+
+/* project_box 왼쪽 active */
+.project_box.project_box_left_active {
+    background: linear-gradient(to left,
+            transparent 0%,
+            transparent 40%,
+            rgba(121, 121, 121, 0.3) 100%);
+}
+
+/* project_box 오른쪽 active */
+.project_box.project_box_right_active {
+    background: linear-gradient(to right,
+            transparent 0%,
+            transparent 70%,
+            rgba(151, 151, 151, 0.3) 100%);
+}
+
+
+/* 위아래 움직이는 애니메이션 */
+@keyframes floatUpDown_project {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(60px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+/* 섹션6 contact ----------------------------------------------------------- */
+#contact {
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    padding: 5vh 0 7vh;
+
+    & .contact_art {
+        width: 100%;
+        height: 100%;
+
+        & .contact_top {
+            width: 100%;
+            height: 50%;
+            display: flex;
+            align-items: center;
+
+            & h2 {
+                width: 100%;
+                font-size: clamp(60px, 13vw, 190px);
+                font-weight: 900;
+                letter-spacing: 10px;
+                line-height: 1;
+                font-style: italic;
+                color: transparent;
+                /* 텍스트 자체는 투명 */
+                -webkit-text-stroke: 2px #fff;
+                /* 흰색 테두리 */
+                position: relative;
+                display: inline-block;
+                /* 기본 상태: 흰색이 아래에서 위까지 꽉 차 있음 */
+                background: linear-gradient(to bottom, #fff 100%, #fff 0%);
+                background-size: 100% 100%;
+                background-repeat: no-repeat;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                /* 배경만 글자에 채워짐 */
+                transition: background-size 0.5s ease;
+                white-space: nowrap;
+            }
+
+            & h2:hover {
+                /* hover 시: 배경이 위로 사라짐 */
+                background-size: 100% 0%;
+            }
+        }
+
+        & .contact_bottom {
+            width: 100%;
+            height: 50%;
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+
+
+            & .contact_name {
+                width: 55%;
+                height: 100%;
+                font-size: clamp(60px, 11vw, 190px);
+                font-weight: 900;
+                letter-spacing: 10px;
+                line-height: 1;
+                font-style: italic;
+                text-shadow:
+                    -2px -2px 0 #fff,
+                    2px -2px 0 #fff,
+                    -2px 2px 0 #fff,
+                    2px 2px 0 #fff;
+                background: linear-gradient(to bottom, #fff 0%, #fff 100%) no-repeat;
+                background-size: 100% 0%;
+                transition: background-size 0.5s ease;
+                display: flex;
+                align-items: center;
+            }
+
+            & .contact_name:hover {
+                background-size: 100% 100%;
+            }
+
+            & .contact_btn_box {
+                width: 45%;
+                height: 100%;
+                display: flex;
+                justify-content: space-between;
+
+                & .contact_btn_parent {
+                    width: 33.333%;
+                    border-left: 1px solid #fff;
+                    background: linear-gradient(to bottom, #fff 0%, #fff 100%) no-repeat;
+                    background-size: 100% 0%;
+                    transition: background-size 0.5s ease;
+
+
+                    & .contact_btn {
+                        height: 100%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        & .contact_white {
+
+                            & img {
+                                width: 50px;
+                            }
+                        }
+
+                        & .contact_black {
+                            & img {
+                                width: 50px;
+                            }
+                        }
+
+                        & .contact_black {
+                            display: none;
+                        }
+                    }
+
+                }
+
+                & .contact_btn_parent:hover {
+                    background-size: 100% 100%;
+
+                    & .contact_btn {
+                        .contact_white {
+                            display: none;
+                        }
+
+                        & .contact_black {
+                            display: block;
+                        }
+                    }
+                }
+
+                & .contact_btn_parent_phone_mobile {
+                    display: none;
+                }
+            }
+
+        }
+    }
+}
+
+
+
+
+/* 탑버튼 */
+/* #btn_top {
+    position: fixed;
+    right: 50px;
+    bottom: 50px;
+    width: 80px;
+    height: 80px;
+    background-color: rgb(128, 128, 128);
+    color: #ffffff;
+    text-align: center;
+    line-height: 80px;
+    border-radius: 50%;
+    box-shadow: 2px 2px 2px #333;
+    cursor: pointer;
+    z-index: 9999;
+    opacity: 0.8;
+} */
+
+
+/* 반응형 - 태블릿  ----------------------------------------------------------*/
+@media (max-width: 1024px) {
+
+    /* 헤더 태블릿 -----------------------------------------------------------*/
+    header {
+        height: 60px;
+        padding: 0 40px;
+        border-bottom: 1px solid #333333;
+        background-color: rgba(0, 0, 0, 0.5);
+
+        & .nav {
+            & .nav_gnb {
+                gap: 25px;
+
+            }
+        }
+    }
+
+    /* 섹션1 intro 태블릿 -----------------------------------------------------------*/
+    #intro {
+        height: 120vh;
+
+        & .intro_contain {
+
+            & .intro_text {
+                top: 300px;
+                font-size: 60px;
+            }
+
+            & .intro_text_last {
+                font-size: 80px;
+            }
+        }
+
+        & .intro_bottom_box {
+            height: 0%;
+        }
+    }
+
+
+    /* 섹션2 about 태블릿 ----------------------------------------------------------- */
+    #about {
+        height: 100vh;
+        padding-top: 50px;
+    }
+
+    .txt_wrap {
+        display: block;
+    }
+
+    .txt_wrap_margin {
+        display: block;
+        margin-top: 23px;
+    }
+
+    .about_right_Details_h3_box {
+        display: block;
+    }
+
+
+
+    /* 섹션3 skill  태블릿----------------------------------------------------------- */
+    #skill {
+        height: 100vh;
+        padding: 50px 50px 0;
+
+        & .skill_img_1 {
+            width: 40%;
+        }
+
+        & .skill_img_2 {
+            width: 15%;
+        }
+
+        & .skill_art {
+            margin: 50px auto;
+
+            & .skill_contain {
+                height: 500px;
+
+                & .skill_group {
+
+                    & .skill_box {
+                        height: 40px;
+                        margin-top: 10px;
+
+                        & .skill_box_bar {
+                            padding: 7px 0;
+                        }
+                    }
+
+
+                }
+            }
+        }
+    }
+
+
+    /* 섹션4 work  태블릿----------------------------------------------------------- */
+    #work {
+        height: 100vh;
+        padding-top: 50px;
+
+        & .work_art {
+
+            & .skill_img_1 {
+                opacity: 0.5;
+            }
+
+            & .work_contain {
+                display: block;
+
+                & .work_left,
+                .work_right {
+                    width: 85%;
+                    margin: 0 auto;
+
+                    & .work_box_basic {
+                        height: 200px;
+                    }
+
+                    & .work_box_click {
+                        height: 200px;
+                    }
+                }
+
+                /* 오른쪽 박스 */
+                & .work_right {
+                    margin-top: 0;
+                }
+
+                /* 가운데 박스 */
+                & .work_center {
+                    height: 50px;
+                }
+
+                /* 팝업 */
+                & .work_popup {
+                    top: -50%;
+
+                }
+            }
+        }
+    }
+
+
+
+    /* 섹션5 project 태블릿----------------------------------------------------------- */
+    #project {
+        padding: 50px 0 30vh;
+
+        & .project_contain_parent {
+            height: 100vh;
+            padding: 30px 50px;
+
+            & .project_img1 {
+                width: 60%;
+
+
+            }
+
+            & .project_img2 {
+                width: 10%;
+                bottom: 17%;
+            }
+
+            & .project_contain {
+
+                & .project_box {
+                    padding: 0 40px;
+
+                    & .project_github {
+
+                        & .project_github_icon {
+                            width: 60px;
+                            height: 60px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+
+
+    /* 섹션6 contact 태블릿 ----------------------------------- */
+    #contact {
+        height: 70vh;
+
+        & .contact_art {
+            & .contact_top {
+                border-top: 1px solid #fff;
+            }
+
+            & .contact_bottom {
+                & .contact_name {}
+
+                & .contact_btn_box {
+                    & .contact_btn_parent_phone_mobile {
+                        display: block;
+                    }
+
+                    & .contact_btn_parent_phone_pc {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+
+
+
+/* 반응형 - 모바일 -----------------------------------*/
+@media (max-width: 720px) {
+
+    /* 헤더 모바일 -----------------------------------------------------------*/
+    header {
+        height: 120px;
+        display: block;
+        padding: 20px 80px;
+
+
+        & h1 {
+            text-align: center;
+        }
+
+        & .nav {
+            padding: 20px;
+            margin-left: 30px;
+
+            & .nav_gnb {
+                gap: 10vw;
+                justify-content: center;
+
+                & li {
+                    a {
+                        font-weight: 300;
+                    }
+                }
+            }
+        }
+    }
+
+    /* 화면아래 고정 모바일----------------------------------------------------------- */
+    & .f_sec {
+
+        & .f_art {
+            & .f_contain {
+
+                & .f_seoul {
+                    display: none;
+                }
+            }
+        }
+    }
+
+
+    /* 섹션1 intro  모바일-----------------------------------------------------------*/
+    #intro {
+
+        & .intro_contain {
+
+            & .intro_text {
+                font-size: clamp(28px, 7vw, 40px);
+                top: 300px;
+            }
+
+            & .intro_text_last {
+                font-size: clamp(32px, 10vw, 60px);
+            }
+        }
+    }
+
+
+
+    /* 섹션2 about  모바일-----------------------------------------------------------*/
+    #about {
+        padding: 110px 40px;
+
+        & .about_contain {
+            height: 100%;
+            display: block;
+
+            /* 왼쪽 박스 */
+            & .about_left {
+                width: 100%;
+                height: 10%;
+
+                & h2 {
+                    font-size: clamp(30px, 7vw, 50px);
+                }
+
+                & .about_left_img {
+                    width: 70%;
+                    top: 150%;
+                    left: 35%;
+                    opacity: 0.5;
+                }
+            }
+
+            /* 오른쪽 박스 */
+            & .about_right {
+                width: 100%;
+                height: 80%;
+            }
+        }
+
+        & .about_bottom_box {
+            width: 100%;
+            height: 30%;
+        }
+    }
+
+
+
+    /* 섹션3 skill 모바일 ----------------------------------------------------------- */
+    #skill {
+        height: 100vh;
+        padding: 110px 50px;
+
+        & .skill_img_1 {
+            top: 8%;
+        }
+
+        & .skill_img_2 {
+            top: 50%;
+            left: 70%;
+        }
+
+        & .skill_art {
+            display: block;
+
+            & .skill_contain {
+                width: 100%;
+                height: 250px;
+
+                & .skill_group {
+                    display: flex;
+                    gap: 30px;
+                    align-items: center;
+                    height: 25%;
+
+                    & h2 {
+                        width: 24%;
+                        white-space: nowrap;
+                        text-align: end;
+                    }
+
+                    & .skill_box {
+                        width: 76%;
+                        margin-top: 10px;
+                    }
+
+
+                }
+            }
+        }
+    }
+
+
+    /* 섹션4 work 모바일----------------------------------------------------------- */
+    #work {
+        height: 100vh;
+        padding-top: 110px;
+
+        & .work_art {
+
+            & .skill_img_1 {
+                width: 60%;
+                top: 23%;
+            }
+
+            & .work_contain {
+                display: block;
+
+                & .work_left,
+                .work_right {
+                    width: 80%;
+                    margin: 0 auto;
+
+                    & .work_box_basic {
+                        height: 180px;
+
+                        & h2 {
+                            font-size: clamp(20px, 4vw, 60px);
+                        }
+                    }
+
+                    & .work_box_click {
+                        height: 180px;
+                    }
+                }
+
+                /* 오른쪽 박스 */
+                & .work_right {
+                    margin-top: 0;
+                }
+
+                /* 가운데 박스 */
+                & .work_center {
+                    height: 50px;
+                }
+                /* 팝업 */
+                & .work_popup {
+                    top: -70%;
+
+                }
+
+            }
+        }
+    }
+
+
+    /* 섹션5 project 모바일----------------------------------------------------------- */
+    #project {
+        padding-top: 110px;
+
+
+        & .project_contain_parent {
+            height: 80vh;
+            padding: 30px 30px;
+
+
+            & .project_img2 {
+                bottom: 20%;
+            }
+
+            & .project_contain {
+
+                & .project_box {
+
+                    & .project_box_left {
+
+                        & h2 {
+                            margin-bottom: 5px;
+                            font-size: clamp(30px, 5vw, 70px);
+                        }
+
+                        & h3 {
+                            font-size: clamp(13px, 1.3vw, 18px);
+                            margin-bottom: 5px;
+                        }
+
+                    }
+
+                    & .project_github {
+
+                        & .project_github_icon {
+                            width: 50px;
+                            height: 50px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .project_wrap {
+        display: block;
+    }
+
+
+    /* 섹션6 contact 모바일 ----------------------------------- */
+    #contact {
+        height: 90vh;
+
+        & .contact_art {
+            & .contact_top {
+                height: 33%;
+
+                & h2 {
+                    font-size: clamp(20px, 12.5vw, 110px);
+                }
+            }
+
+            & .contact_bottom {
+                height: 67%;
+                display: block;
+
+                & .contact_name {
+                    font-size: clamp(40px, 20vw, 110px);
+                    width: 100%;
+                    height: 55%;
+                }
+
+                & .contact_btn_box {
+                    width: 100%;
+                    height: 45%;
+
+                    & .contact_btn_parent {
+                        width: 33.333%;
+                        border-top: 1px solid #fff;
+
+                        & .contact_btn {}
+                    }
+
+                    & .contact_btn_parent_mail {
+                        border-left: none;
+                    }
+                }
+            }
+        }
+    }
+}

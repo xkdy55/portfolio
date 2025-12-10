@@ -1,0 +1,148 @@
+/* 섹션6 contact ----------------------------------------------------------- */
+#contact {
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    padding: 5vh 0 7vh;
+
+    & .contact_art {
+        width: 100%;
+        height: 100%;
+
+        & .contact_top {
+            width: 100%;
+            height: 50%;
+
+            & h2 {
+                width: 68%;
+                font-size: 190px;
+                font-weight: 900;
+                letter-spacing: 10px;
+                line-height: 1;
+                font-style: italic;
+                color: transparent;
+                /* 텍스트 자체는 투명 */
+                -webkit-text-stroke: 2px #fff;
+                /* 흰색 테두리 */
+                position: relative;
+                display: inline-block;
+                /* 기본 상태: 흰색이 아래에서 위까지 꽉 차 있음 */
+                background: linear-gradient(to bottom, #fff 100%, #fff 0%);
+                background-size: 100% 100%;
+                background-repeat: no-repeat;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                /* 배경만 글자에 채워짐 */
+                transition: background-size 0.5s ease;
+            }
+
+            & h2:hover {
+                /* hover 시: 배경이 위로 사라짐 */
+                background-size: 100% 0%;
+            }
+        }
+
+        & .contact_bottom {
+            width: 100%;
+            height: 50%;
+            display: flex;
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+
+
+            & .contact_name {
+                width: 55%;
+                font-size: 190px;
+                font-weight: 900;
+                letter-spacing: 10px;
+                line-height: 1;
+                font-style: italic;
+                text-shadow:
+                    -2px -2px 0 #fff,
+                    2px -2px 0 #fff,
+                    -2px 2px 0 #fff,
+                    2px 2px 0 #fff;
+                background: linear-gradient(to bottom, #fff 0%, #fff 100%) no-repeat;
+                background-size: 100% 0%;
+                transition: background-size 0.5s ease;
+            }
+
+            & .contact_name:hover {
+                background-size: 100% 100%;
+            }
+
+            & .contact_btn_box {
+                width: 45%;
+                display: flex;
+                justify-content: space-between;
+
+                & a {
+                    width: 33.333%;
+                    border-left: 1px solid #fff;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: linear-gradient(to bottom, #fff 0%, #fff 100%) no-repeat;
+                    background-size: 100% 0%;
+                    transition: background-size 0.5s ease;
+
+                    & .contact_btn {
+                        & img {
+                            width: 50px;
+                        }
+
+                        & .contact_black {
+                            display: none;
+                        }
+                    }
+
+                    & .contact_insta_btn {
+                        & img {
+                            width: 66px;
+                        }
+                    }
+                }
+
+                & button {
+                    width: 33.333%;
+                    border-left: 1px solid #fff;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: linear-gradient(to bottom, #fff 0%, #fff 100%) no-repeat;
+                    background-size: 100% 0%;
+                    transition: background-size 0.5s ease;
+
+                    & .contact_btn {
+                        & img {
+                            width: 50px;
+                        }
+
+                        & .contact_black {
+                            display: none;
+                        }
+                    }
+                }
+
+                & .contact_btn_phone_mobile {
+                    display: none;
+                }
+
+                & a:hover {
+                    background-size: 100% 100%;
+
+                    & .contact_btn {
+                        & .contact_white {
+                            display: none;
+
+                        }
+
+                        & .contact_black {
+                            display: block;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
